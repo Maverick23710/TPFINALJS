@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SekaiFest 2026 | El Universo del Manga, Anime & Gaming</title>
+  <link rel="stylesheet" href="estilos.css" />
+</head>
+<body>
+
+  <!-- HEADER: título + barra de navegación (desplegable en móvil) -->
+  <header>
+    <div class="logo">🎌 SekaiFest</div>
+    <button class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false">☰</button>
+    <nav id="menu">
+      <a href="#inicio">Inicio</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#personajes">Personajes</a>
+      <a href="#registro">Contacto</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- SECCIÓN 1: Presentación -->
+    <section id="inicio">
+      <h1>¡Bienvenidos al festival definitivo de Manga, Anime y Cosplay! 🦊✨</h1>
+      <p>El festival inmersivo donde el manga, el gaming y el cosplay colisionan para que seas el protagonista de tu propio anime.</p>
+      <a href="#registro" class="btn-cta">¡Asegurar mi lugar en el Sekai! 🌟</a>
+    </section>
+
+    <!-- SECCIÓN 2: Nosotros -->
+    <section id="nosotros">
+      <h2>Meet the Party: Los creadores del festival ⚔️</h2>
+      <div class="tarjetas-contenedor">
+
+        <article class="tarjeta">
+          <img src="https://randomuser.me/api/portraits/women/26.jpg" alt="Foto de Sofía Benítez" class="tarjeta-foto" />
+          <h3>Sofía "Kumi" Benítez</h3>
+          <p class="tarjeta-cargo">🎨 Directora Creativa</p>
+          <p>Directora Creativa especializada en diseño de experiencias y estética anime/manga. Lidera la identidad visual del festival, la curaduría de artistas independientes y el montaje de las zonas temáticas inmersivas. Su genialidad consiste en traducir las últimas tendencias del fandom en puestas en escena visualmente impactantes y altamente instagrameables.</p>
+        </article>
+
+        <article class="tarjeta">
+          <img src="https://randomuser.me/api/portraits/men/22.jpg" alt="Foto de Leandro Cavallaro" class="tarjeta-foto" />
+          <h3>Leandro "Ren" Cavallaro</h3>
+          <p class="tarjeta-cargo">🧙‍♂️ Director General</p>
+          <p>Productor ejecutivo especializado en eventos de cultura pop y tecnología. Lidera la estrategia general, la negociación de licencias de anime y las alianzas con la industria del gaming. Su enfoque fusiona la innovación digital con la pasión del fandom para crear experiencias masivas de nivel internacional.</p>
+        </article>
+
+        <article class="tarjeta">
+          <img src="https://randomuser.me/api/portraits/women/17.jpg" alt="Foto de Valeria Martínez" class="tarjeta-foto" />
+          <h3>Valeria "Hika" Martínez</h3>
+          <p class="tarjeta-cargo">🎮 Coordinadora de Actividades</p>
+          <p>Organizadora de Comic-Con y ferias Otaku, especializada en eventos masivos de manga, anime, cosplay, cómics y videojuegos.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SECCIÓN 3: Contenido principal (beneficios) -->
+    <section id="beneficios">
+      <h2>¿Por qué venir a SekaiFest?</h2>
+      <div class="beneficios-contenedor">
+
+        <article class="beneficio">
+          <span>🏆</span>
+          <h3>Torneos épicos</h3>
+          <p>Competencias de cosplay, dibujo y videojuegos con premios increíbles.</p>
+        </article>
+
+        <article class="beneficio">
+          <span>🎤</span>
+          <h3>Invitados especiales</h3>
+          <p>Mangakas, doblajistas y youtubers del mundo del anime en vivo.</p>
+        </article>
+
+        <article class="beneficio">
+          <span>🛒</span>
+          <h3>Feria de coleccionables</h3>
+          <p>Figuras, cómics, ropa y merchandising oficial de tus series favoritas.</p>
+        </article>
+
+        <article class="beneficio">
+          <span>📸</span>
+          <h3>Zona cosplay</h3>
+          <p>Escenarios temáticos para fotos y pasarela oficial de disfraces.</p>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- SECCIÓN 4: API (AniList - personajes de anime/manga) -->
+    <section id="personajes">
+      <h2>Personajes del Sekai 🌟</h2>
+      <p class="form-subtitulo">Top 100 de personajes más populares. Navegá de a 5 o buscá por nombre o ID.</p>
+
+      <form id="form-buscador" class="buscador" novalidate>
+        <select id="tipo-busqueda" aria-label="Buscar por">
+          <option value="nombre">Por nombre</option>
+          <option value="id">Por ID</option>
+        </select>
+        <input type="text" id="texto-busqueda" placeholder="Ej: Luffy  /  40" aria-label="Texto de búsqueda" />
+        <button type="submit" class="btn-secundario">Buscar</button>
+        <button type="button" class="btn-secundario" id="btn-reset">Ver top 100</button>
+      </form>
+
+      <!-- Mensaje de carga / error -->
+      <p id="estado" class="estado" role="status" aria-live="polite"></p>
+
+      <div id="personajes-contenedor" class="personajes-contenedor"></div>
+
+      <div class="paginacion" id="paginacion">
+        <button type="button" class="btn-secundario" id="btn-anterior">← Anteriores 5</button>
+        <span id="indicador-tanda"></span>
+        <button type="button" class="btn-secundario" id="btn-siguiente">Siguientes 5 →</button>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 5: Formulario con validación JS -->
+    <section id="registro">
+      <h2>¡Anotate ya!</h2>
+      <p class="form-subtitulo">Dejanos tus datos y te avisamos de todas las novedades.</p>
+
+      <form id="form-registro" novalidate>
+        <label for="nombre">Nombre completo</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Ej: Naruto Uzumaki" />
+        <span class="campo-error" id="error-nombre"></span>
+
+        <label for="correo">Correo electrónico</label>
+        <input type="email" id="correo" name="correo" placeholder="Ej: ninja@konoha.com" />
+        <span class="campo-error" id="error-correo"></span>
+
+        <label for="instagram">Instagram</label>
+        <input type="text" id="instagram" name="instagram" placeholder="Ej: @naruto_uzumaki" />
+        <span class="campo-error" id="error-instagram"></span>
+
+        <button type="submit" class="btn-envio">Enviar datos</button>
+      </form>
+    </section>
+
+  </main>
+
+  <!-- Mensaje emergente de envío exitoso -->
+  <div id="mensaje-exito" class="mensaje-exito" role="alert" hidden>✅ ¡Datos enviados con éxito!</div>
+
+  <!-- FOOTER: autor, contacto, enlaces rápidos, año actual, volver arriba -->
+  <footer>
+    <p><strong>Autor:</strong> Cristian Nuñez</p>
+    <p><strong>Contacto:</strong> <a href="mailto:cristiannunez@gmail.com" style="color:#00C8FF">cristiannunez@gmail.com</a></p>
+    <div class="footer-enlaces">
+      <a href="#inicio">Inicio</a>
+      <a href="#nosotros">Nosotros</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#personajes">Personajes</a>
+      <a href="#registro">Contacto</a>
+    </div>
+    <p>© <span id="anio"></span> SekaiFest. Todos los derechos reservados.</p>
+    <button type="button" class="btn-subir" id="btn-subir">↑ Volver arriba</button>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
